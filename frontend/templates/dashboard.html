@@ -143,7 +143,7 @@
                             </div>
                             <div class="d-flex justify-content-between mb-2">
                                 <span>Est. Value Recovered:</span>
-                                <strong id="impactValue">$0</strong>
+                                <strong id="impactValue">₹0</strong>
                             </div>
                             <div class="d-flex justify-content-between mb-2">
                                 <span>CO₂ Saved:</span>
@@ -222,7 +222,7 @@
                         <input type="text" class="form-control" id="itemSerial" name="serial_number">
                     </div>
                     <div class="mb-3">
-                        <label for="itemValue" class="form-label">Estimated Value ($)</label>
+                        <label for="itemValue" class="form-label">Estimated Value (₹)</label>
                         <input type="number" class="form-control" id="itemValue" name="estimated_value" step="0.01" min="0">
                     </div>
                     <div class="mb-3">
@@ -435,7 +435,7 @@ async function loadDashboardStats() {
             
             // Update impact section
             document.getElementById('impactRecycled').textContent = stats.recycled_items;
-            document.getElementById('impactValue').textContent = `$${stats.total_estimated_value.toFixed(2)}`;
+            document.getElementById('impactValue').textContent = `₹${stats.total_estimated_value.toFixed(2)}`;
             document.getElementById('impactCO2').textContent = `${(stats.recycled_items * 2.5).toFixed(1)} kg`;
             
             // Update progress bar

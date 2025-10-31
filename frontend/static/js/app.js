@@ -83,7 +83,7 @@ async function login(credentials) {
 
 async function register(userData) {
     try {
-        const response = await apiRequest('/api/auth/register', {
+        const response = await apiRequest('/api/auth/register-with-otp', {
             method: 'POST',
             body: JSON.stringify(userData)
         });
@@ -101,6 +101,8 @@ async function register(userData) {
         throw error;
     }
 }
+
+
 
 function logout() {
     localStorage.removeItem('access_token');
@@ -246,9 +248,10 @@ function formatDateTime(dateString) {
 }
 
 function formatCurrency(amount) {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
         style: 'currency',
-        currency: 'USD'
+        currency: 'INR',
+        maximumFractionDigits: 2
     }).format(amount);
 }
 

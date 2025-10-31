@@ -85,7 +85,8 @@ def init_sample_data():
                     last_name=user_data['last_name'],
                     phone=user_data['phone'],
                     address=user_data['address'],
-                    role=user_data['role']
+                    role=user_data['role'],
+                    is_verified=True  # Mark sample users as verified
                 )
                 user.set_password(user_data['password'])
                 db.session.add(user)

@@ -117,7 +117,7 @@
                         </div>
                     </div>
                     <div class="mb-3">
-                        <label for="editItemValue" class="form-label">Estimated Value ($)</label>
+                        <label for="editItemValue" class="form-label">Estimated Value (₹)</label>
                         <input type="number" class="form-control" id="editItemValue" step="0.01" min="0">
                     </div>
                     <div class="mb-3">
@@ -278,7 +278,7 @@ function displayItems() {
                         </div>
                         <div class="col-6">
                             <small class="text-muted d-block">Est. Value</small>
-                            <strong class="small">$${(item.estimated_value || 0).toFixed(2)}</strong>
+                            <strong class="small">₹${(item.estimated_value || 0).toFixed(2)}</strong>
                         </div>
                     </div>
                     

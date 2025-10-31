@@ -1,334 +1,402 @@
-# Electronic Waste Management System
+# 🌱 E-Waste Management System
 
-A comprehensive e-waste management system built with Python Flask backend and modern responsive frontend. This application helps users manage electronic waste responsibly by tracking items, scheduling collections, and monitoring environmental impact.
+A comprehensive web application for managing electronic waste with AI-powered waste classification, community features, and email verification.
 
-## Features
+## 👋 About This Project
 
-### Core Features
-- **User Authentication**: Secure registration and login system with JWT tokens
-- **E-Waste Item Management**: Add, view, edit, and delete electronic waste items
-- **Collection Scheduling**: Schedule pickups for e-waste items with date/time selection
-- **Dashboard Analytics**: View statistics and environmental impact
-- **Profile Management**: Edit user profile and change passwords
+This project was created to help people properly dispose of electronic waste while tracking their environmental impact. It combines modern web technologies with AI to make e-waste recycling easy and accessible.
 
-### New Advanced Features
-- **🤖 AI Waste Scanner**: Upload photos to get AI-powered waste classification and disposal recommendations
-- **🌱 Carbon Footprint Calculator**: Track environmental impact with CO₂, energy, and water savings
-- **👥 Community Feed**: Share eco-hacks, DIY crafts, cleanup stories with photos and comments
-- **📊 Data Analytics Dashboard**: Comprehensive stats, trends, and community leaderboards
-- **📝 Complaint/Feedback System**: Report issues like missed pickups or overflowing bins
+**What makes this special:**
+- 🔒 Secure authentication with email verification
+- 🤖 AI-powered waste classification
+- 📊 Track your environmental impact (CO₂, energy, water savings)
+- 👥 Community features to connect with eco-conscious users
+- 📱 Progressive Web App - works offline and installable on mobile
 
-### Technical Features
-- **Progressive Web App (PWA)**: Install as a native app on mobile devices
-- **Mobile-First Design**: Optimized for smartphones, tablets, and desktops
-- **Touch-Friendly Interface**: Gesture support and haptic feedback
-- **Offline Functionality**: Service worker for caching and offline access
-- **Responsive Design**: Adaptive layouts for all screen sizes on desktop and mobile
-- **File Upload Support**: Image handling for scanner, community posts, and complaints
+### 💡 Why I Built This
 
-## 🏗️ Project Structure
+I created this project because I noticed how difficult it was for people to properly dispose of their old electronics. Most people don't know where to take their e-waste, and many end up throwing it in regular trash, which harms the environment.
 
-```
-e-waste/
-├── backend/                    # Flask backend application
-│   ├── app/
-│   │   ├── __init__.py        # Flask app factory
-│   │   ├── config.py          # Configuration settings
-│   │   ├── models/            # Database models
-│   │   │   ├── user.py        # User model with authentication
-│   │   │   └── ewaste.py      # E-waste, Category, Collection models
-│   │   ├── routes/            # API endpoints
-│   │   │   ├── auth.py        # Authentication routes
-│   │   │   ├── main.py        # Main page routes
-│   │   │   └── ewaste.py      # E-waste management routes
-│   │   └── utils/             # Utility functions
-│   ├── requirements.txt       # Python dependencies
-│   ├── run.py                 # Application entry point
-│   └── init_sample_data.py    # Sample data generator
-├── frontend/                   # Frontend templates and assets
-│   ├── templates/             # HTML templates
-│   │   ├── base.html          # Base template
-│   │   ├── login.html         # Login page
-│   │   ├── register.html      # Registration page
-│   │   └── dashboard.html     # Main dashboard
-│   └── static/                # Static assets
-│       ├── css/
-│       │   └── style.css      # Custom styles
-│       └── js/
-│           └── app.js         # JavaScript functionality
-├── .env.example               # Environment variables template
-├── start.py                   # Quick start script
-└── README.md                  # This file
-```
+This application solves that problem by:
+- Making it easy to register and track your e-waste items
+- Providing a community platform to share eco-tips
+- Using AI to help classify waste types automatically
+- Showing the real environmental impact of proper recycling
+
+### 🎮 Gamification & Rewards
+- **Points System**: Earn points for registering items and completing actions
+- **Badges & Achievements**: Unlock badges for reaching milestones
+- **Rewards Redemption**: Redeem points for discounts and special offers
+- **Leaderboard**: Compete with other users on the global leaderboard
+- **Referral System**: Earn bonus points for inviting friends
+
+### 📜 Certificates of Recycling
+- **Individual Certificates**: Generate PDF certificates for each recycled item
+- **Annual Summaries**: Download yearly recycling reports
+- **Environmental Impact**: Track your contribution to sustainability
+- **Proof of Disposal**: Official documentation for proper e-waste disposal
+
+### 🔔 Notifications & Preferences
+- **Customizable Notifications**: Control email and SMS preferences
+- **Collection Reminders**: Get notified before scheduled pickups
+- **Achievement Alerts**: Celebrate when you earn badges and points
+- **Notification Settings**: Fine-tune what you want to receive
+
+### 📅 Pickup Management
+- **Reschedule Pickups**: Change collection dates up to 3 times
+- **Cancel Collections**: Cancel scheduled pickups if needed
+- **Reschedule History**: Track all rescheduling activity
+- **Reminder Notifications**: Get SMS/email reminders before collections
+
+## ✨ Features
+
+### 🔐 Authentication & Security
+- **Email OTP Verification**: Secure account registration with email verification
+- **JWT-based Authentication**: Secure token-based authentication
+- **Password Encryption**: Bcrypt hashing for secure password storage
+- **Role-based Access**: User, Admin, and Collector roles
+
+### 📱 Core Functionality
+- **E-Waste Item Management**: Add, edit, and track electronic waste items
+- **Collection Scheduling**: Schedule and track waste collection pickups
+- **AI Waste Scanner**: Upload images for automatic waste classification
+- **Community Feed**: Share eco-tips and connect with other users
+- **Analytics Dashboard**: Track personal and system-wide statistics
+- **Profile Management**: Update personal information and settings
+
+### 🤖 AI Features
+- **Waste Classification**: TensorFlow-powered image recognition
+- **Environmental Impact**: Calculate CO₂, energy, and water savings
+- **Smart Recommendations**: Suggest appropriate disposal methods
+
+### 📧 Email System
+- **OTP Verification**: 6-digit codes sent via email
+- **Welcome Emails**: Automated welcome messages for new users
+- **Email Templates**: Beautiful HTML email templates
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.7 or higher
-- pip (Python package installer)
+- Python 3.8+
+- pip (Python package manager)
 
-### Option 1: Quick Setup (Recommended)
-```bash
-# Clone or download the project
-cd e-waste
+### Installation
 
-# Install dependencies
-cd backend
-pip install -r requirements.txt
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd e-waste
+   ```
 
-# Run the application
-python run.py
+2. **Install dependencies**
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   ```
+
+3. **Configure environment (optional)**
+   ```bash
+   # Copy the example environment file
+   cp env_example.txt .env
+   
+   # Edit .env with your email settings for OTP functionality
+   # If not configured, OTP codes will be logged to console
+   ```
+
+4. **Initialize the database**
+   ```bash
+   # From project root (Windows PowerShell)
+   python backend\init_sample_data.py
+   ```
+
+5. **Start the application**
+   ```bash
+   # From project root (Windows PowerShell)
+   python .\start.py
+   ```
+
+6. **Access the application**
+   - Open your browser and go to: `http://localhost:5000`
+   - Register a new account with email verification
+   - Or use sample credentials: `john_doe` / `password123`
+
+## 📧 Email Configuration
+
+To enable email OTP verification, configure your email settings in the `.env` file:
+
+```env
+# Email Configuration
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USE_TLS=true
+MAIL_USERNAME=your-email@gmail.com
+MAIL_PASSWORD=your-app-password
+MAIL_DEFAULT_SENDER=noreply@ewaste.com
 ```
 
-### Option 2: Manual Setup
+**Note**: For Gmail, you'll need to use an App Password instead of your regular password.
+
+## 🔄 Registration Flow with OTP
+
+### Step 1: Send OTP
 ```bash
-# Navigate to project directory
-cd e-waste/backend
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Initialize database and start server
-python run.py
+POST /api/auth/send-otp
+{
+  "email": "user@example.com"
+}
 ```
 
-## 📋 Detailed Setup Instructions
-
-### 1. Install Dependencies
+### Step 2: Verify OTP and Register
 ```bash
-cd backend
-pip install -r requirements.txt
+POST /api/auth/verify-otp
+{
+  "email": "user@example.com",
+  "otp_code": "123456",
+  "username": "johndoe",
+  "password": "securepassword",
+  "first_name": "John",
+  "last_name": "Doe",
+  "phone": "+1234567890",
+  "address": "123 Main St, City, State"
+}
 ```
 
-**Required packages:**
-- Flask 2.3.3
-- Flask-SQLAlchemy 3.0.5
-- Flask-JWT-Extended 4.5.3
-- Flask-CORS 4.0.0
-- Flask-Bcrypt 1.0.1
-- And more (see requirements.txt)
-
-### 2. Environment Configuration (Optional)
+### Step 3: Resend OTP (if needed)
 ```bash
-# Copy environment template
-cp .env.example .env
-
-# Edit .env file with your settings (optional for development)
+POST /api/auth/resend-otp
+{
+  "email": "user@example.com"
+}
 ```
 
-### 3. Run the Application
-```bash
-# From the backend directory
-python run.py
-```
+## 🗄️ Database Schema
 
-The application will:
-- Create the database automatically
-- Initialize default e-waste categories
-- Start the Flask development server
-- Be available at: http://localhost:5000
+### Users Table
+- `id`: Primary key
+- `username`: Unique username
+- `email`: Unique email address
+- `password_hash`: Encrypted password
+- `first_name`, `last_name`: User's name
+- `phone`, `address`: Contact information
+- `role`: User role (user/admin/collector)
+- `is_active`: Account status
+- `is_verified`: Email verification status
+- `created_at`: Registration timestamp
 
-### 4. Add Sample Data (Optional)
-```bash
-# In a new terminal, from backend directory
-python init_sample_data.py
-```
+### OTP Table
+- `id`: Primary key
+- `email`: Email address
+- `otp_code`: 6-digit verification code
+- `purpose`: OTP purpose (registration/password_reset)
+- `is_used`: Usage status
+- `created_at`: Generation timestamp
+- `expires_at`: Expiration timestamp
 
-This creates sample users and e-waste items for testing:
-- **Username**: `john_doe` | **Password**: `password123`
-- **Username**: `jane_smith` | **Password**: `password123`
-- **Username**: `admin_user` | **Password**: `admin123`
+### E-Waste Items Table
+- `id`: Primary key
+- `name`: Item name
+- `brand`: Manufacturer
+- `model`: Model number
+- `category_id`: Category reference
+- `condition`: Item condition
+- `status`: Current status
+- `owner_id`: User reference
+- `created_at`: Creation timestamp
 
-## 🖥️ Using the Application
+## 🔧 API Endpoints
 
-### First Time Setup
-1. Open your browser and go to: http://localhost:5000
-2. Click "Create Account" to register a new user
-3. Fill in your details and create your account
-4. You'll be automatically logged in and redirected to the dashboard
+### Authentication
+- `POST /api/auth/send-otp` - Send OTP for email verification
+- `POST /api/auth/verify-otp` - Verify OTP and complete registration
+- `POST /api/auth/resend-otp` - Resend OTP code
+- `POST /api/auth/login` - User login
+- `GET /api/auth/profile` - Get user profile
+- `PUT /api/auth/profile` - Update user profile
+- `POST /api/auth/change-password` - Change password
 
-### Adding E-waste Items
-1. From the dashboard, click "Add E-Waste Item"
-2. Fill in item details (name, category, condition, etc.)
-3. Click "Add Item" to save
-4. View your items on the dashboard
+### E-Waste Management
+- `GET /api/ewaste/items` - Get user's e-waste items
+- `POST /api/ewaste/items` - Add new e-waste item
+- `PUT /api/ewaste/items/<id>` - Update e-waste item
+- `DELETE /api/ewaste/items/<id>` - Delete e-waste item
+- `GET /api/ewaste/categories` - Get e-waste categories
 
-### Dashboard Features
-- **Statistics Cards**: View total items, collections, and recycling progress
-- **Quick Actions**: Fast access to common functions
-- **Recent Items**: See your latest registered e-waste items
-- **Environmental Impact**: Track your contribution to sustainability
+### AI Scanner
+- `POST /api/scanner/classify` - Classify waste image
+- `GET /api/scanner/history` - Get scan history
+
+### Community
+- `GET /api/community/posts` - Get community posts
+- `POST /api/community/posts` - Create new post
+- `POST /api/community/posts/<id>/like` - Like a post
+- `POST /api/community/posts/<id>/comment` - Comment on post
+
+### Analytics
+- `GET /api/analytics/dashboard` - Get dashboard statistics
+- `GET /api/analytics/personal` - Get personal analytics
+- `GET /api/analytics/community` - Get community analytics
+
+### Rewards & Gamification
+- `GET /api/rewards/points` - Get user's points balance
+- `GET /api/rewards/points/transactions` - Get points transaction history
+- `GET /api/rewards/badges` - Get user's earned badges
+- `GET /api/rewards/rewards` - Get available rewards
+- `POST /api/rewards/rewards/<id>/redeem` - Redeem a reward
+- `GET /api/rewards/leaderboard` - Get global leaderboard
+- `GET /api/rewards/leaderboard/my-rank` - Get user's rank
+
+### Referral System
+- `GET /api/referral/code` - Get or create referral code
+- `POST /api/referral/code` - Regenerate referral code
+- `GET /api/referral/history` - Get referral history
+- `GET /api/referral/validate/<code>` - Validate referral code
+- `POST /api/referral/apply/<code>` - Apply referral code
+- `GET /api/referral/stats` - Get referral statistics
+
+### Certificates
+- `POST /api/certificates/generate/<item_id>` - Generate certificate for item
+- `GET /api/certificates/download/<certificate_id>` - Download certificate PDF
+- `GET /api/certificates/list` - List user's certificates
+- `POST /api/certificates/summary` - Generate annual summary certificate
+
+### Notifications
+- `GET /api/notifications/preferences` - Get notification preferences
+- `PUT /api/notifications/preferences` - Update notification preferences
+
+### Pickup Rescheduling
+- `POST /api/reschedule/collections/<id>/reschedule` - Reschedule collection
+- `POST /api/reschedule/collections/<id>/cancel` - Cancel collection
+- `GET /api/reschedule/collections/<id>/history` - Get reschedule history
 
 ## 🛠️ Development
 
-### Project Architecture
-- **Backend**: Flask with SQLAlchemy ORM
-- **Database**: SQLite (development) / PostgreSQL (production ready)
-- **Authentication**: JWT tokens with Bcrypt password hashing
-- **Frontend**: Server-side rendered templates with modern JavaScript
-- **Styling**: Bootstrap 5 with custom CSS
-
-### API Endpoints
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-- `GET /api/auth/profile` - Get user profile
-- `GET /api/ewaste/categories` - List e-waste categories
-- `GET /api/ewaste/items` - List user's e-waste items
-- `POST /api/ewaste/items` - Create new e-waste item
-- `PUT /api/ewaste/items/<id>` - Update e-waste item
-- `DELETE /api/ewaste/items/<id>` - Delete e-waste item
-
-### Database Models
-- **User**: Authentication and profile information
-- **EWasteCategory**: Types of electronic waste
-- **EWasteItem**: Individual e-waste items
-- **Collection**: Scheduled pickups and collections
-
-## 📱 Mobile & PWA Features
-
-The application is fully optimized for mobile devices and can be installed as a Progressive Web App (PWA):
-
-### Mobile Optimizations
-- **Responsive Design**: Adapts to all screen sizes (phones, tablets, desktops)
-- **Touch-Friendly Interface**: All buttons and interactive elements are optimized for touch (44px minimum)
-- **Mobile Forms**: Optimized input fields with appropriate keyboards and validation
-- **Gesture Support**: Swipe gestures for navigation and pull-to-refresh functionality
-- **Haptic Feedback**: Vibration feedback on supported devices
-- **Network Monitoring**: Offline detection with user notifications
-
-### PWA Features
-- **App Installation**: Can be installed on home screen like a native app
-- **Offline Support**: Service worker provides caching and offline functionality
-- **App Icons**: Custom icons for different device sizes (16px to 512px)
-- **Splash Screen**: Native app-like loading experience
-- **Manifest File**: Complete PWA manifest with theme colors and display modes
-
-### Device-Specific Features
-- **iOS Safari**: Optimized for iPhone and iPad with proper meta tags and touch icons
-- **Android Chrome**: Full PWA support with install prompts and standalone mode
-- **Desktop**: Enhanced experience with keyboard shortcuts and hover effects
-- **Tablet**: Optimized layouts for medium-sized screens
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-**1. Module not found errors**
-```bash
-# Make sure you're in the backend directory
-cd backend
-python run.py
+### Project Structure
+```
+e-waste/
+├── backend/
+│   ├── app/
+│   │   ├── models/          # Database models
+│   │   ├── routes/          # API routes
+│   │   ├── utils/           # Utility functions
+│   │   └── config.py        # Configuration
+│   ├── uploads/             # File uploads
+│   ├── instance/            # Database files
+│   ├── requirements.txt     # Python dependencies
+│   └── run.py              # Development server
+├── frontend/
+│   ├── templates/           # HTML templates
+│   ├── static/              # CSS, JS, images
+│   └── manifest.json        # PWA manifest
+├── start.py                 # Application starter
+└── README.md               # This file
 ```
 
-**2. Port already in use**
+### Running Tests
 ```bash
-# Change port in run.py or kill existing process
-# Windows: netstat -ano | findstr :5000
-# Linux/Mac: lsof -ti:5000 | xargs kill
+python test_features.py
 ```
 
-**3. Database errors**
+### Database Management
 ```bash
-# Delete existing database and restart
-rm ewaste.db
-python run.py
+# Reset database
+rm backend/instance/ewaste.db
+python backend/run.py
+python backend/init_sample_data.py
 ```
 
-### Development Mode
-The application runs in debug mode by default, which provides:
-- Automatic reloading on code changes
-- Detailed error messages
-- Interactive debugger
+## 🔒 Security Features
 
-## 📱 How to Use the Dashboard Features
+- **Email Verification**: Prevents fake account creation
+- **OTP Expiration**: Codes expire after 10 minutes
+- **Password Hashing**: Bcrypt encryption
+- **JWT Tokens**: Secure authentication
+- **Input Validation**: Server-side validation
+- **CORS Protection**: Cross-origin request security
 
-### 1. **View All Items** 
-- Click "View All Items" to navigate to `/items`
-- View, edit, delete, and manage all your e-waste items
-- Filter by status (registered, collected, processed, recycled) and category
-- Search items by name, brand, or model
-- Schedule collections directly from item cards
+## 📱 Progressive Web App (PWA)
 
-### 2. **Schedule Collection**
-- Click "Schedule Collection" to navigate to `/collections`
-- View all your scheduled collections with status tracking
-- Schedule new collections by selecting items, date, and time
-- Cancel or modify existing collection appointments
-- Track collection status from scheduled to completed
+The application includes PWA features:
+- **Offline Support**: Service worker for offline functionality
+- **Installable**: Add to home screen on mobile devices
+- **Responsive Design**: Works on all device sizes
+- **Push Notifications**: Real-time updates (coming soon)
 
-### 3. **Edit Profile**
-- Click "Edit Profile" to navigate to `/profile`
-- Update personal information (name, phone, address)
-- Change password with current password verification
-- View account statistics and activity summary
-- Manage account preferences and settings
+## 🌍 Environmental Impact
 
-### 4. **AI Waste Scanner** 🤖
-- Click "AI Waste Scanner" to open the scanner modal
-- Upload a photo of any waste item
-- Get AI-powered classification and bin recommendations
-- See environmental impact (CO₂, energy, water savings)
-- View disposal instructions and recycling tips
-
-### 5. **Report Issue** 📝
-- Click "Report Issue" to open the complaint modal
-- Report problems like missed pickups, overflowing bins, service delays
-- Attach photos for better issue documentation
-- Track complaint status and resolution
-- Set priority levels (low, medium, high, urgent)
-
-### 6. **Community Feed** 👥
-- Navigate to "Community" in the top navbar
-- Share eco-hacks, DIY crafts, cleanup stories
-- Upload photos with your posts
-- Like and comment on community posts
-- Filter by post type and search content
-
-### 7. **Analytics Dashboard** 📊
-- Navigate to "Analytics" in the top navbar
-- View personal recycling statistics and trends
-- See community leaderboards (top recyclers, scanners, contributors)
-- Track daily activity and category breakdowns
-- Monitor AI scanner accuracy and feedback
-
-## 🌍 Production Deployment
-
-For production deployment:
-
-1. **Set environment variables:**
-```bash
-export FLASK_ENV=production
-export SECRET_KEY=your-secure-secret-key
-export DATABASE_URL=postgresql://user:pass@localhost/ewaste_db
-```
-
-2. **Use a production WSGI server:**
-```bash
-pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 "app:create_app()"
-```
-
-3. **Set up a reverse proxy** (nginx recommended)
-
-## 📝 License
-
-This project is open source and available under the MIT License.
+Track your environmental contribution:
+- **CO₂ Reduction**: Calculate carbon footprint reduction
+- **Energy Savings**: Track energy conservation
+- **Water Conservation**: Monitor water usage reduction
+- **Waste Diversion**: Measure waste diverted from landfills
 
 ## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test thoroughly
+4. Add tests if applicable
 5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🆘 Troubleshooting
+
+### Common Issues
+
+**1. Module Import Errors**
+```bash
+# Preferred: Run from project root so imports resolve
+python .\start.py
+
+# Or run directly inside backend for dev server
+cd backend
+python run.py
+```
+
+**2. Email Not Working**
+- Check email credentials in `.env` file
+- Verify SMTP settings
+- Check firewall/network restrictions
+- OTP codes will be logged to console if email fails
+
+**3. Database Issues**
+```bash
+# Reset database
+rm backend/instance/ewaste.db
+python backend/run.py
+python backend/init_sample_data.py
+```
+
+**4. Port Already in Use**
+```bash
+# Windows
+netstat -ano | findstr :5000
+taskkill /PID <PID> /F
+
+# Linux/Mac
+lsof -ti:5000 | xargs kill
+```
 
 ## 📞 Support
 
-If you encounter any issues or have questions:
-1. Check the troubleshooting section above
-2. Review the code comments and documentation
-3. Create an issue in the project repository
+For support and questions:
+- Check the troubleshooting section above
+- Review the API documentation
+- Run `python test_features.py` to identify issues
+- Ensure all dependencies are installed correctly
+
+## 🎯 Roadmap
+
+- [ ] Push notifications
+- [ ] Mobile app (React Native)
+- [ ] Advanced analytics
+- [ ] Multi-language support
+- [ ] Integration with waste management companies
+- [ ] Blockchain-based tracking
+- [ ] IoT device integration
 
 ---
 
-**Happy E-Waste Management! 🌱♻️**
+**Happy Recycling! 🌱♻️**

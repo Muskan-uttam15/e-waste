@@ -1,3 +1,9 @@
+from dotenv import load_dotenv
+import os
+
+# Load environment variables from .env file before creating app
+load_dotenv()
+
 from app import create_app, db
 from app.models.user import User
 from app.models.ewaste import EWasteCategory, EWasteItem, Collection

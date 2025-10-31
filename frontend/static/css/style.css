@@ -230,9 +230,8 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* Login/Register Pages */
-.login-container,
-.register-container {
+/* Login Pages */
+.login-container {
     background: linear-gradient(135deg, rgba(25, 135, 84, 0.05) 0%, rgba(32, 201, 151, 0.05) 100%);
 }
 
@@ -240,6 +239,136 @@ body {
 .register-form-container .card {
     backdrop-filter: blur(10px);
     background: rgba(255, 255, 255, 0.95);
+}
+
+/* OTP Verification Styles */
+.otp-container {
+    margin: 2rem 0;
+}
+
+.otp-inputs {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 1rem 0;
+}
+
+.otp-input {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 2px solid #ced4da;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+    outline: none;
+}
+
+.otp-input.filled {
+    border-color: var(--success-color);
+    background-color: rgba(25, 135, 84, 0.05);
+}
+
+.otp-timer {
+    text-align: center;
+    margin: 1rem 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.otp-timer.expired {
+    color: var(--danger-color);
+}
+
+.resend-otp {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.resend-otp button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+.resend-otp button:disabled {
+    color: #6c757d;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+/* Registration Steps */
+.registration-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.registration-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #e9ecef;
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.step.active .step-number {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.step.completed .step-number {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.step-label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+.step.active .step-label {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.step.completed .step-label {
+    color: var(--success-color);
 }
 
 /* Dashboard Specific */
@@ -423,11 +552,10 @@ body {
 
 /* Common responsive improvements */
 @media (max-width: 768px) {
-    .login-form-container,
-    .register-form-container {
+    .login-form-container {
         padding: 1rem;
     }
-    
+}    
     .row.text-center.mb-3 .col-6 {
         margin-bottom: 1rem;
     }

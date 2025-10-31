@@ -14,6 +14,7 @@ class User(db.Model):
     role = db.Column(db.String(20), default='user')  # user, admin, collector
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     is_active = db.Column(db.Boolean, default=True)
+    is_verified = db.Column(db.Boolean, default=False)  # Email verification status
     
     # Relationships
     ewaste_items = db.relationship('EWasteItem', backref='owner', lazy=True)
@@ -39,5 +40,6 @@ class User(db.Model):
             'address': self.address,
             'role': self.role,
             'created_at': self.created_at.isoformat() if self.created_at else None,
-            'is_active': self.is_active
+            'is_active': self.is_active,
+            'is_verified': self.is_verified
         }

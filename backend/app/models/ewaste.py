@@ -63,8 +63,11 @@ class EWasteItem(db.Model):
 class Collection(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     collection_date = db.Column(db.DateTime, nullable=False)
-    status = db.Column(db.String(20), default='scheduled')  # scheduled, in_progress, completed, cancelled
+    original_collection_date = db.Column(db.DateTime)  # Track original date before rescheduling
+    status = db.Column(db.String(20), default='scheduled')  # scheduled, in_progress, completed, cancelled, rescheduled
     notes = db.Column(db.Text)
+    reschedule_reason = db.Column(db.Text)  # Reason for rescheduling
+    reschedule_count = db.Column(db.Integer, default=0)  # Track number of reschedules
     collector_name = db.Column(db.String(100))
     collector_phone = db.Column(db.String(20))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -72,13 +75,27 @@ class Collection(db.Model):
     # Foreign Keys
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     ewaste_item_id = db.Column(db.Integer, db.ForeignKey('e_waste_item.id'), nullable=False)
+    
+    def reschedule(self, new_date, reason=''):
+        """Reschedule the collection"""
+        if not self.original_collection_date:
+            self.original_collection_date = self.collection_date
+        
+        self.collection_date = new_date
+        self.status = 'rescheduled'
+        self.reschedule_count += 1
+        self.reschedule_reason = reason or self.reschedule_reason
+        return self
 
     def to_dict(self):
         return {
             'id': self.id,
             'collection_date': self.collection_date.isoformat() if self.collection_date else None,
+            'original_collection_date': self.original_collection_date.isoformat() if self.original_collection_date else None,
             'status': self.status,
             'notes': self.notes,
+            'reschedule_reason': self.reschedule_reason,
+            'reschedule_count': self.reschedule_count,
             'collector_name': self.collector_name,
             'collector_phone': self.collector_phone,
             'created_at': self.created_at.isoformat() if self.created_at else None,

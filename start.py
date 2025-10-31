@@ -1,14 +1,47 @@
 #!/usr/bin/env python3
 """
 Startup script for E-Waste Management System
-This script will initialize the database and start the Flask application
+
+This script initializes the database and starts the Flask application.
+It's the easiest way to get the project running!
+
+Author: [Your Name/Team]
+Created: 2024
+
+Usage:
+    python start.py
+
+What it does:
+    1. Sets up the database with default categories
+    2. Starts the Flask development server on http://localhost:5000
+    3. Provides helpful information for getting started
+
+Note: Make sure you've installed dependencies first:
+    cd backend
+    pip install -r requirements.txt
 """
 
 import os
 import sys
+import logging
+
+# Configure logging to show INFO level messages in console
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+
+# Ensure we can import the backend app when running from project root
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+BACKEND_DIR = os.path.join(CURRENT_DIR, 'backend')
+if BACKEND_DIR not in sys.path:
+    sys.path.insert(0, BACKEND_DIR)
+
 from app import create_app, db
-from app.models.user import User
-from app.models.ewaste import EWasteCategory, EWasteItem, Collection
+from app.models.ewaste import EWasteCategory
 
 def setup_database():
     """Setup database with initial data"""

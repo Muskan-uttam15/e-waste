@@ -3,6 +3,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from app import db
 from app.models.user import User
 from app.models.ewaste import EWasteItem, EWasteCategory, Collection
+from app.models.rewards import UserPoints, Badge
 from datetime import datetime
 
 ewaste_bp = Blueprint('ewaste', __name__)
@@ -64,9 +65,24 @@ def create_item():
         db.session.add(item)
         db.session.commit()
         
+        # Award points for registering an item
+        points_account = UserPoints.query.filter_by(user_id=user_id).first()
+        if not points_account:
+            points_account = UserPoints(user_id=user_id)
+            db.session.add(points_account)
+        
+        # Award 10 points for registering an item
+        points_account.add_points(10, f'Registered item: {item.name}')
+        
+        # Check for badge achievements
+        Badge.check_and_award_badges(user_id, points_account.points, 'item_registered')
+        
+        db.session.commit()
+        
         return jsonify({
             'message': 'E-waste item created successfully',
-            'item': item.to_dict()
+            'item': item.to_dict(),
+            'points_awarded': 10
         }), 201
         
     except Exception as e:

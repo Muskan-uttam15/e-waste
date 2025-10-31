@@ -235,7 +235,9 @@ class DeviceOptimizer {
     init() {
         // Add device classes to body
         document.body.classList.add(this.isMobile ? 'mobile-device' : 'desktop-device');
-        document.body.classList.add(this.isTablet ? 'tablet-device' : '');
+        if (this.isTablet) {
+            document.body.classList.add('tablet-device');
+        }
         document.body.classList.add(this.isTouch ? 'touch-device' : 'no-touch');
         
         // Optimize for device type

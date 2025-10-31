@@ -11,15 +11,27 @@ def index():
     """Serve the login page"""
     return render_template('login.html')
 
-@main_bp.route('/dashboard')
-def dashboard():
-    """Serve the dashboard page"""
-    return render_template('dashboard.html')
+@main_bp.route('/login')
+def login_page():
+    """Serve the login page"""
+    return render_template('login.html')
 
 @main_bp.route('/register')
 def register_page():
     """Serve the registration page"""
     return render_template('register.html')
+
+@main_bp.route('/debug-register')
+def debug_register_page():
+    """Serve the debug registration page"""
+    return render_template('debug_register.html')
+
+@main_bp.route('/dashboard')
+def dashboard():
+    """Serve the dashboard page"""
+    return render_template('dashboard.html')
+
+
 
 @main_bp.route('/items')
 def items_page():

@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from datetime import datetime, timedelta
 from app import db
-from app.models.ewaste import EWasteItem, Collection
+from app.models.ewaste import EWasteItem, Collection, EWasteCategory
 from app.models.scanner import WasteScan, CarbonFootprint
 from app.models.community import CommunityPost
 from app.models.feedback import Complaint
@@ -63,11 +63,12 @@ def get_dashboard_stats():
         
         # Category breakdown for user's items
         category_breakdown = db.session.query(
-            EWasteItem.category,
+            EWasteCategory.name.label('category'),
             db.func.count(EWasteItem.id).label('count'),
             db.func.sum(EWasteItem.estimated_value).label('total_value')
-        ).filter_by(user_id=user_id)\
-         .group_by(EWasteItem.category)\
+        ).join(EWasteCategory, EWasteItem.category_id == EWasteCategory.id)\
+         .filter(EWasteItem.user_id == user_id)\
+         .group_by(EWasteCategory.name)\
          .all()
         
         user_stats['category_breakdown'] = [

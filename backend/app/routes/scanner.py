@@ -99,6 +99,13 @@ def scan_waste():
         db.session.rollback()
         return jsonify({'error': f'Scan failed: {str(e)}'}), 500
 
+# Alias to match README documentation
+@scanner_bp.route('/classify', methods=['POST'])
+@jwt_required()
+def classify_waste():
+    """Alias endpoint for uploading image and getting classification"""
+    return scan_waste()
+
 @scanner_bp.route('/scan/feedback', methods=['POST'])
 @jwt_required()
 def scan_feedback():

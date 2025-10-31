@@ -1,18 +1,28 @@
 import os
 import numpy as np
 from PIL import Image
-import cv2
-from tensorflow.keras.applications import MobileNetV2
-from tensorflow.keras.applications.mobilenet_v2 import preprocess_input, decode_predictions
-from tensorflow.keras.preprocessing import image
 import json
+
+# Make TensorFlow optional to allow the app to run without heavy ML deps
+try:
+    from tensorflow.keras.applications import MobileNetV2
+    from tensorflow.keras.applications.mobilenet_v2 import preprocess_input, decode_predictions
+    from tensorflow.keras.preprocessing import image
+    TENSORFLOW_AVAILABLE = True
+except Exception:
+    TENSORFLOW_AVAILABLE = False
 
 class WasteClassifier:
     """AI-powered waste classification system"""
     
     def __init__(self):
-        # Load pre-trained model (using MobileNetV2 as base)
-        self.model = MobileNetV2(weights='imagenet', include_top=True)
+        # Load pre-trained model if TensorFlow is available; otherwise work in fallback mode
+        self.model = None
+        if TENSORFLOW_AVAILABLE:
+            try:
+                self.model = MobileNetV2(weights='imagenet', include_top=True)
+            except Exception:
+                self.model = None
         
         # Waste category mappings based on common items
         self.waste_categories = {
@@ -92,6 +102,10 @@ class WasteClassifier:
             img = img.convert('RGB')
             img = img.resize((224, 224))
             
+            # If ML stack unavailable, just return a dummy array
+            if not TENSORFLOW_AVAILABLE or self.model is None:
+                return np.zeros((1, 224, 224, 3), dtype=np.float32)
+
             # Convert to array and preprocess
             img_array = image.img_to_array(img)
             img_array = np.expand_dims(img_array, axis=0)
@@ -110,9 +124,12 @@ class WasteClassifier:
             if processed_image is None:
                 return self._get_default_classification()
             
-            # Get predictions
-            predictions = self.model.predict(processed_image)
-            decoded_predictions = decode_predictions(predictions, top=5)[0]
+            # Get predictions only if ML model is available; else use keyword heuristic
+            if TENSORFLOW_AVAILABLE and self.model is not None:
+                predictions = self.model.predict(processed_image)
+                decoded_predictions = decode_predictions(predictions, top=5)[0]
+            else:
+                decoded_predictions = []
             
             # Find best matching waste category
             best_category = 'general'
@@ -143,8 +160,9 @@ class WasteClassifier:
                 'color': category_data['color'],
                 'instructions': category_data['instructions'],
                 'carbon_impact': self.carbon_savings.get(best_category, 0.0),
-                'predictions': [{'label': label, 'confidence': float(conf)} 
+                'predictions': ([{'label': label, 'confidence': float(conf)} 
                               for _, label, conf in decoded_predictions]
+                               if decoded_predictions else [])
             }
             
         except Exception as e:
